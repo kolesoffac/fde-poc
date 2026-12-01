@@ -39,6 +39,12 @@ import { RouterView } from 'vue-router';
   font-size: 0.8rem;
 }
 
+@media (max-width: 560px) {
+  .app-header__note {
+    display: none;
+  }
+}
+
 .app-main {
   margin: 0 auto;
   max-width: 1200px;

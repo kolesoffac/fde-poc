@@ -64,6 +64,7 @@ async function onSearch(): Promise<void> {
   background: #fff;
   border: 1px solid #f0f0f0;
   border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
 }
 
 h1 {
@@ -90,11 +91,38 @@ h1 {
   width: 100%;
 }
 
+/* Подпись чекбокса всегда на одной строке со своим box. */
 .field--checks {
   display: flex;
   flex-direction: row;
   align-items: center;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.field--checks :deep(.ant-checkbox-wrapper) {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-end: 0;
+  white-space: nowrap;
+}
+
+.field--checks :deep(.ant-checkbox + span) {
+  padding-inline-end: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .search-card {
+    margin: 1rem auto;
+    padding: 1.25rem;
+  }
+
+  .field--checks {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 </style>
