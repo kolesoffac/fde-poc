@@ -1,0 +1,12 @@
+node_modules/
+client/dist/
+server/src/generated/
+.env
+.env.*
+!.env.example
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.log
+.DS_Store
